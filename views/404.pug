@@ -1,0 +1,25 @@
+h1 404 - Page Not Found
+  p The page "#{url}" does not exist.
+
+  if message
+    p.error= message
+
+  if categories.length
+    h2 Categories
+    ul
+      each cat in categories
+        li
+          a(href=`/category/${cat.url}`) #{cat.title}
+  else
+    p No categories available.
+
+  if goods.length
+    h2 Featured Products
+    ul
+      each item in goods
+        li
+          strong= item.title
+          if item.price
+            |  — $#{item.price}
+  else
+    p No products to show.
